@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090505"/>
+      <stop offset="100%" stop-color="#190808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#090505" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect x="64" y="54" width="672" height="492" rx="22" fill="#110909" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="64" y="54" width="672" height="54" rx="22" fill="#160B0B"/>
+  <circle cx="96" cy="81" r="6" fill="#EF4444"/>
+  <circle cx="118" cy="81" r="6" fill="#FCA5A5" fill-opacity="0.45"/>
+  <circle cx="140" cy="81" r="6" fill="#FFFFFF" fill-opacity="0.2"/>
+  <text x="174" y="86" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">ATELIER COMMERCE · STORE</text>
+  <rect x="590" y="69" width="118" height="26" rx="8" fill="#EF4444"/>
+  <text x="649" y="86" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Bag (03)</text>
+  <!-- Product Grid -->
+  <rect x="96" y="136" width="192" height="240" rx="14" fill="#1B0E0E" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="112" y="152" width="160" height="140" rx="10" fill="#2A1111"/>
+  <path d="M168 188C168 176 216 176 216 188L224 260H160L168 188Z" fill="#EF4444" fill-opacity="0.8"/>
+  <rect x="112" y="308" width="110" height="12" rx="4" fill="#FAFAFA" fill-opacity="0.9"/>
+  <rect x="112" y="330" width="64" height="10" rx="4" fill="#FCA5A5" fill-opacity="0.65"/>
+  <rect x="304" y="136" width="192" height="240" rx="14" fill="#1B0E0E" stroke="#EF4444" stroke-opacity="0.45"/>
+  <rect x="320" y="152" width="160" height="140" rx="10" fill="#250E0E"/>
+  <circle cx="400" cy="222" r="42" stroke="#EF4444" stroke-width="2.5" fill="#140707"/>
+  <circle cx="400" cy="222" r="22" fill="#EF4444" fill-opacity="0.85"/>
+  <rect x="320" y="308" width="126" height="12" rx="4" fill="#FAFAFA" fill-opacity="0.9"/>
+  <rect x="320" y="330" width="70" height="10" rx="4" fill="#FCA5A5" fill-opacity="0.65"/>
+  <rect x="512" y="136" width="192" height="240" rx="14" fill="#1B0E0E" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="528" y="152" width="160" height="140" rx="10" fill="#2A1111"/>
+  <rect x="572" y="182" width="72" height="82" rx="12" fill="#DC2626" fill-opacity="0.78"/>
+  <rect x="528" y="308" width="108" height="12" rx="4" fill="#FAFAFA" fill-opacity="0.9"/>
+  <rect x="528" y="330" width="58" height="10" rx="4" fill="#FCA5A5" fill-opacity="0.65"/>
+  <!-- Bottom Feature Bar -->
+  <rect x="96" y="400" width="608" height="114" rx="14" fill="#160B0B" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="124" y="444" fill="#EF4444" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">DEPLOYED COMMERCE STOREFRONT</text>
+  <text x="124" y="476" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">E-commerce. · Curated Storefront</text>
+  <rect x="546" y="438" width="132" height="40" rx="10" fill="#EF4444"/>
+  <text x="612" y="463" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Checkout Flow</text>
+</svg>

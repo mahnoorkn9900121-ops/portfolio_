@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahnoor — Python Developer | Aspiring AI Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Mahnoor — Python Developer &amp; Aspiring AI Developer building Pandas workflows, conversational AI interfaces, and TypeScript web apps."
+    />
+    <meta name="author" content="Mahnoor" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#06090F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+
+    <!-- PWA & Mobile App Icons -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mahnoor" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta property="og:title" content="Mahnoor — Python Developer | Aspiring AI Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Mahnoor (@mahnoorkn9900121-ops) — Python Developer &amp; Aspiring AI Developer."
+    />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:image:alt" content="Mahnoor — Python Developer and Aspiring AI Developer" />
+    <meta property="og:site_name" content="Mahnoor Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mahnoor — Python Developer | Aspiring AI Developer" />
+    <meta
+      name="twitter:description"
+      content="Python Developer &amp; Aspiring AI Developer building AI interfaces, Pandas workflows, and interactive web applications."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    <meta name="twitter:image:alt" content="Mahnoor — Python Developer and Aspiring AI Developer" />
+
+    <!-- High-priority LCP hero portrait preload (responsive WebP) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/portrait/mahnoor-800.webp?v=2"
+      imagesrcset="/assets/portrait/mahnoor-480.webp?v=2 480w, /assets/portrait/mahnoor-800.webp?v=2 800w"
+      imagesizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 360px"
+      fetchpriority="high"
+    />
+
+    <!-- Fonts: Bricolage Grotesque (Display), DM Sans (Body), JetBrains Mono (Data/Tabular), Caveat (Editorial Signature), UnifrakturMaguntia (Skills Blackletter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="google-fonts-css"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+      media="print"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mahnoor",
+        "alternateName": "mahnoorkn9900121-ops",
+        "jobTitle": "Python Developer | Aspiring AI Developer",
+        "description": "Python Developer and Aspiring AI Developer building Pandas data workflows, conversational AI interfaces, and TypeScript web applications.",
+        "image": "/assets/portrait/mahnoor-800.webp",
+        "url": "https://github.com/mahnoorkn9900121-ops",
+        "email": "mailto:mahnoorkn9900121@gmail.com",
+        "knowsAbout": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Data Analysis",
+          "Artificial Intelligence",
+          "RAG",
+          "React",
+          "TypeScript",
+          "Next.js",
+          "Three.js",
+          "GSAP"
+        ],
+        "sameAs": [
+          "https://github.com/mahnoorkn9900121-ops"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash on initial load & activate async web fonts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mk_portfolio_theme_v2');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+        var fl = document.getElementById('google-fonts-css');
+        if (fl) {
+          if (fl.sheet) {
+            fl.media = 'all';
+          } else {
+            fl.addEventListener('load', function () {
+              fl.media = 'all';
+            });
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#06090F] dark:text-[#F8FAFC] antialiased selection:bg-[#0EA5E9] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

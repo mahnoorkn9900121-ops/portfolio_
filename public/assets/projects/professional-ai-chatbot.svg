@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060404"/>
+      <stop offset="100%" stop-color="#1A0808"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="520" cy="200" r="210" fill="#EF4444" fill-opacity="0.16"/>
+  <rect x="80" y="60" width="640" height="480" rx="22" fill="#110808" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Top AI Assistant Bar -->
+  <rect x="108" y="88" width="584" height="58" rx="12" fill="#190C0C"/>
+  <circle cx="144" cy="117" r="14" fill="#EF4444"/>
+  <circle cx="144" cy="117" r="6" fill="#FFFFFF"/>
+  <text x="174" y="114" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Enterprise AI Assistant</text>
+  <text x="174" y="132" fill="#FCA5A5" font-family="monospace" font-size="11">MULTI-TURN LLM CONTEXT · STREAMING</text>
+  <!-- Conversation Bubbles -->
+  <rect x="290" y="174" width="402" height="56" rx="14" fill="#DC2626"/>
+  <text x="314" y="207" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Summarize system architecture &amp; API metrics</text>
+  <rect x="108" y="252" width="470" height="126" rx="14" fill="#1A0D0D" stroke="#EF4444" stroke-opacity="0.35"/>
+  <text x="132" y="284" fill="#EF4444" font-family="monospace" font-size="11" font-weight="700">AI RESPONSE</text>
+  <rect x="132" y="302" width="410" height="10" rx="4" fill="#FAFAFA" fill-opacity="0.85"/>
+  <rect x="132" y="324" width="360" height="10" rx="4" fill="#D4D4D4" fill-opacity="0.65"/>
+  <rect x="132" y="346" width="290" height="10" rx="4" fill="#FCA5A5" fill-opacity="0.55"/>
+  <!-- Prompt Input Box -->
+  <rect x="108" y="454" width="584" height="56" rx="14" fill="#160A0A" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="134" y="487" fill="#737373" font-family="system-ui, sans-serif" font-size="14">Ask anything about code, data, or workflows...</text>
+  <rect x="586" y="464" width="94" height="36" rx="9" fill="#EF4444"/>
+  <text x="633" y="487" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Send</text>
+</svg>
