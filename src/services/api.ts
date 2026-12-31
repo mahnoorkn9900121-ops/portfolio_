@@ -64,10 +64,14 @@ async function apiJson<T>(url: string, options: RequestInit = {}): Promise<T> {
   }
 
   if (!res.ok) {
-    const errMsg =
+    const rawErr =
       typeof (parsed as { error?: unknown }).error === 'string'
         ? (parsed as { error: string }).error
-        : `Request failed (${res.status})`;
+        : '';
+    const errMsg =
+      rawErr && /NOT_FOUND/i.test(rawErr) && !rawErr.trim().startsWith('{')
+        ? 'API endpoint is unavailable on this deployment. Please redeploy with the updated Vercel configuration.'
+        : rawErr || `Request failed (${res.status})`;
     const error = new Error(errMsg) as Error & { status?: number };
     error.status = res.status;
     throw error;

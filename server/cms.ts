@@ -273,7 +273,7 @@ export function createPublicPortfolioRouter(): Router {
 
   router.get('/github/portfolio', async (req: Request, res: Response) => {
     const profile = getCmsProfile();
-    const handle = (profile.handle || 'mahnoorkn9900121-ops').trim();
+    const handle = (profile.handle || 'realMahnoor').trim();
     const forceRefresh = req.query.refresh === '1';
     const now = Date.now();
 
@@ -399,7 +399,7 @@ export function createPublicPortfolioRouter(): Router {
 
   router.get('/github/languages/:repo', async (req: Request, res: Response) => {
     const profile = getCmsProfile();
-    const handle = (profile.handle || 'mahnoorkn9900121-ops').trim();
+    const handle = (profile.handle || 'realMahnoor').trim();
     const repo = String(req.params.repo || '').trim().slice(0, 120);
     if (!repo || !/^[a-zA-Z0-9._-]+$/.test(repo)) {
       res.json({});
@@ -851,7 +851,7 @@ export function createAdminCmsRouter(): Router {
   // Manual GitHub repository sync (reads public GitHub API for current profile handle)
   router.post('/cms/github-sync', async (_req: AuthenticatedRequest, res: Response) => {
     const profile = getCmsProfile();
-    const handle = profile.handle || 'mahnoorkn9900121-ops';
+    const handle = profile.handle || 'realMahnoor';
     try {
       const ghRes = await fetch(
         `https://api.github.com/users/${encodeURIComponent(handle)}/repos?per_page=100&sort=updated`,

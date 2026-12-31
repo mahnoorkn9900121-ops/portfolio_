@@ -22,8 +22,12 @@ import type {
   ProjectStatus,
 } from '../src/types/cms.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-export const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
+const BASE_RUNTIME_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join('/tmp', 'portfolio-runtime')
+    : process.cwd();
+const DATA_DIR = path.resolve(BASE_RUNTIME_DIR, 'data');
+export const UPLOADS_DIR = path.resolve(BASE_RUNTIME_DIR, 'uploads');
 const DB_PATH = path.join(DATA_DIR, 'portfolio.db');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -280,7 +284,7 @@ export const DEFAULT_CMS_PROFILE: CmsProfile = {
   cvLanguages: DEVELOPER_PROFILE.cvLanguages,
   seoTitle: 'Mahnoor — Python Developer | Aspiring AI Developer',
   seoDescription:
-    'Explore Python data workflows, AI-powered interfaces, interactive GSAP & 3D web apps, and open-source GitHub repositories built by Mahnoor (@mahnoorkn9900121-ops).',
+    'Explore Python data workflows, AI-powered interfaces, interactive GSAP & 3D web apps, and open-source GitHub repositories built by Mahnoor (@realMahnoor).',
   sectionVisibility: {
     hero: true,
     about: true,
@@ -385,7 +389,7 @@ const INITIAL_CHATBOT_KNOWLEDGE: Array<Omit<CmsChatbotKnowledge, 'updatedAt'>> =
     topic: 'Developer Identity & Focus',
     category: 'Profile',
     content:
-      'Mahnoor is a Python Developer and Aspiring AI Developer (GitHub: @mahnoorkn9900121-ops). She builds Python data analysis workflows (Pandas, NumPy, Jupyter), conversational AI interfaces, and modern React/Next.js/TypeScript web applications.',
+      'Mahnoor is a Python Developer and Aspiring AI Developer (GitHub: @realMahnoor). She builds Python data analysis workflows (Pandas, NumPy, Jupyter), conversational AI interfaces, and modern React/Next.js/TypeScript web applications.',
     tags: ['mahnoor', 'python', 'ai', 'bio'],
     enabled: true,
     priority: 10,
@@ -536,6 +540,58 @@ function seedInitialData(): void {
         db.prepare(
           'INSERT OR REPLACE INTO cms_kv (key, value, updated_at) VALUES (?, ?, ?)'
         ).run('seeded_portrait_webp_v3', '1', now);
+      }
+
+      // One-time migration from previous GitHub handle ('mahnoorkn9900121-ops') to 'realMahnoor'
+      const ghHandleFlag = db
+        .prepare('SELECT value FROM cms_kv WHERE key = ?')
+        .get('migrated_github_realMahnoor_v1') as { value: string } | undefined;
+      if (!ghHandleFlag) {
+        const latestRow = db
+          .prepare('SELECT value FROM cms_kv WHERE key = ?')
+          .get('profile') as { value: string } | undefined;
+        const latest = latestRow ? (JSON.parse(latestRow.value) as Partial<CmsProfile>) : parsed;
+        const updatedProfile: Partial<CmsProfile> = {
+          ...DEFAULT_CMS_PROFILE,
+          ...latest,
+          handle:
+            !latest.handle || latest.handle === 'mahnoorkn9900121-ops'
+              ? 'realMahnoor'
+              : latest.handle,
+          githubUrl:
+            !latest.githubUrl ||
+            latest.githubUrl.toLowerCase().includes('github.com/mahnoorkn9900121-ops')
+              ? 'https://github.com/realMahnoor'
+              : latest.githubUrl,
+          seoDescription: (latest.seoDescription || DEFAULT_CMS_PROFILE.seoDescription).replaceAll(
+            '@mahnoorkn9900121-ops',
+            '@realMahnoor'
+          ),
+        };
+        db.prepare('UPDATE cms_kv SET value = ?, updated_at = ? WHERE key = ?').run(
+          JSON.stringify(updatedProfile),
+          now,
+          'profile'
+        );
+        db.prepare(
+          `UPDATE cms_projects
+           SET github_url = REPLACE(github_url, 'github.com/mahnoorkn9900121-ops', 'github.com/realMahnoor'),
+               updated_at = ?
+           WHERE github_url LIKE '%github.com/mahnoorkn9900121-ops%'`
+        ).run(now);
+        db.prepare(
+          `UPDATE cms_experience
+           SET organization = REPLACE(organization, '@mahnoorkn9900121-ops', '@realMahnoor')
+           WHERE organization LIKE '%@mahnoorkn9900121-ops%'`
+        ).run();
+        db.prepare(
+          `UPDATE cms_chatbot_knowledge
+           SET content = REPLACE(content, '@mahnoorkn9900121-ops', '@realMahnoor')
+           WHERE content LIKE '%@mahnoorkn9900121-ops%'`
+        ).run();
+        db.prepare(
+          'INSERT OR REPLACE INTO cms_kv (key, value, updated_at) VALUES (?, ?, ?)'
+        ).run('migrated_github_realMahnoor_v1', '1', now);
       }
     } catch {
       // Ignore corrupt row fallback
@@ -695,7 +751,7 @@ function seedInitialData(): void {
         description:
           'Editorial architectural studio storefront built with TypeScript, responsive collections, and refined interactive product presentation.',
         language: 'TypeScript',
-        githubUrl: 'https://github.com/mahnoorkn9900121-ops/SOLIS-ATELIER',
+        githubUrl: 'https://github.com/realMahnoor/SOLIS-ATELIER',
         liveUrl: 'https://solisatelier.vercel.app',
         imageUrl: DEVELOPER_PROFILE.featuredRepoImages['SOLIS-ATELIER'] || '',
         featured: true,
@@ -708,7 +764,7 @@ function seedInitialData(): void {
         description:
           'Modern full-stack commerce storefront featuring product discovery, responsive merchandising cards, and stateful cart workflows.',
         language: 'TypeScript',
-        githubUrl: 'https://github.com/mahnoorkn9900121-ops/E-commerce-website',
+        githubUrl: 'https://github.com/realMahnoor/E-commerce-website',
         liveUrl: 'https://ecommercewebsite-dun-eta.vercel.app',
         imageUrl: DEVELOPER_PROFILE.featuredRepoImages['E-commerce-website'] || '',
         featured: true,

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CertificatesSection } from './components/CertificatesSection';
 import { DeferredSection } from './components/DeferredSection';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
@@ -35,9 +36,6 @@ const ProjectsSection = lazy(() =>
 );
 const ExperienceSection = lazy(() =>
   import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection }))
-);
-const CertificatesSection = lazy(() =>
-  import('./components/CertificatesSection').then((m) => ({ default: m.CertificatesSection }))
 );
 const ContactSection = lazy(() =>
   import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))

@@ -9,7 +9,7 @@ import type {
   LanguageStat,
 } from '../types/github';
 
-export const GITHUB_USERNAME = 'mahnoorkn9900121-ops';
+export const GITHUB_USERNAME = 'realMahnoor';
 const GITHUB_API_BASE = 'https://api.github.com';
 
 const LANGUAGE_COLORS: Record<string, string> = {

@@ -45,6 +45,8 @@ export const HIDDEN_REPO_NAMES = new Set<string>([
   'job-portal',
   'ludo-champion',
   'portfolio',
+  'portfolio.',
+  'portfolio_',
   'premium-store',
   'professional-job-portal.',
   'software-code',
@@ -54,14 +56,14 @@ export const HIDDEN_REPO_NAMES = new Set<string>([
 
 export const DEVELOPER_PROFILE = {
   displayName: 'Mahnoor',
-  handle: 'mahnoorkn9900121-ops',
+  handle: 'realMahnoor',
   roleTitle: 'Python Developer | Aspiring AI Developer',
   location: 'Remote · Worldwide',
   availabilityStatus: 'Open to Python, AI & Full-Stack Internships / Roles',
   email: 'mahnoorkn9900121@gmail.com',
   whatsappNumber: '923708738370',
   whatsappDisplay: '03708738370',
-  githubUrl: 'https://github.com/mahnoorkn9900121-ops',
+  githubUrl: 'https://github.com/realMahnoor',
   linkedinUrl: 'https://www.linkedin.com/in/mahnoorkn9900121-ops',
   heroWorkspaceImage: '/src/assets/images/hero_developer_workspace_1796733620658.webp',
   intro:
@@ -574,7 +576,7 @@ export const EDUCATION_TIMELINE: EducationEntry[] = [
     period: 'Shipped Work',
     category: 'Milestone',
     title: 'Full-Stack Web Applications & Live Deployments',
-    organization: 'GitHub (@mahnoorkn9900121-ops) · Vercel',
+    organization: 'GitHub (@realMahnoor) · Vercel',
     description:
       'Designed, coded, and deployed multiple responsive TypeScript and React applications to Vercel—spanning commerce storefronts, a job portal, messaging UI, and browser games.',
     highlights: [
